@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import errno
 import threading
 
 import webview
@@ -13,7 +14,12 @@ def main() -> int:
     load_dotenv()
     state = WebState(cards_path=CARDS_PATH, output_path=DECK_PATH)
     state.refresh_validation()
-    server = make_server(DEFAULT_HOST, DEFAULT_PORT, state)
+    try:
+        server = make_server(DEFAULT_HOST, DEFAULT_PORT, state)
+    except OSError as error:
+        if error.errno != errno.EADDRINUSE:
+            raise
+        server = make_server(DEFAULT_HOST, 0, state)
     url = f"http://{DEFAULT_HOST}:{server.server_port}/"
     server_thread = threading.Thread(target=server.serve_forever, daemon=True)
     server_thread.start()

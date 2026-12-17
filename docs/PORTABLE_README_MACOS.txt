@@ -3,8 +3,7 @@ AUTOANKI PORTABLE FOR macOS
 
 START
 -----
-Open AutoAnki.app. This build is unsigned, so the first launch may be blocked
-by macOS. Control-click AutoAnki.app, choose Open, then choose Open again.
+Move the extracted folder to a writable location, then open AutoAnki.app.
 
 FIRST USE
 ---------

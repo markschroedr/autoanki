@@ -14,8 +14,7 @@ the cards; you edit, discard, or accept each one before anything is saved.
 - **macOS:** [portable Apple Silicon app](https://github.com/markschroedr/autoanki/releases/latest/download/AutoAnki-Portable-macOS-arm64.zip)
 
 Unzip the download and open `AutoAnki.exe` or `AutoAnki.app`. No Python or
-installer is required. The macOS build is unsigned, so first launch it with
-Control-click → **Open**.
+installer is required. Keep the whole folder together in a writable location.
 
 ## How it works
 

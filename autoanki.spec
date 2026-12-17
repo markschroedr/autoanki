@@ -1,6 +1,11 @@
 # -*- mode: python ; coding: utf-8 -*-
 
+import os
 import sys
+import tomllib
+
+with open("pyproject.toml", "rb") as project:
+    version = tomllib.load(project)["project"]["version"]
 
 icon_path = "assets/autoanki.icns" if sys.platform == "darwin" else "assets/autoanki.ico"
 
@@ -38,7 +43,7 @@ exe = EXE(
     argv_emulation=False,
     target_arch=None,
     icon=icon_path,
-    codesign_identity=None,
+    codesign_identity=os.environ.get("AUTOANKI_SIGNING_IDENTITY"),
     entitlements_file=None,
 )
 coll = COLLECT(
@@ -59,6 +64,8 @@ if sys.platform == "darwin":
         bundle_identifier="com.markschroedr.autoanki",
         info_plist={
             "CFBundleDisplayName": "AutoAnki",
+            "CFBundleShortVersionString": version,
+            "CFBundleVersion": version,
             "NSHighResolutionCapable": True,
         },
     )
